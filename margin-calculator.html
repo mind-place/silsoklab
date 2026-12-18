@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>스마트스토어·쿠팡·배달앱 실마진 계산기 &amp; 판매가 역산기 | 실속계산랩</title>
+  <meta name="description" content="플랫폼 수수료, 배송비, 부가세를 빼고 실제로 남는 순수익과 마진율, 광고비 손익분기 ROAS를 계산하고, 목표 수익이 남는 최소 판매가를 역산해 보세요. 스마트스토어·쿠팡·배달앱 프리셋 제공.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="플랫폼·스마트스토어·배달앱 실마진 계산기 &amp; 판매가 역산기">
+  <meta property="og:description" content="수수료·부가세·배송비를 빼고 진짜 남는 돈과 목표 수익이 남는 최소 판매가를 바로 계산합니다.">
+  <meta name="theme-color" content="#0d7a63">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d7a63'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "판매가를 부가세 포함과 별도 중 무엇으로 넣어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "고객이 실제로 결제하는 최종 가격(부가세 포함 소비자가격)을 넣는 것이 기본입니다. 일반과세자는 이 가격에 포함된 부가세(판매가 × 10/110)에서 매입세액을 뺀 금액을 납부하므로, 계산기는 판매가에서 매출 부가세를 분리한 뒤 매입원가·배송비에 포함된 매입세액을 공제해 순수익을 계산합니다. 부가세를 별도로 받는 도매 거래라면 공급가액을 판매가로 보고 10%를 더한 금액을 받아야 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "광고비 손익분기 ROAS는 어떻게 읽나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "ROAS는 광고 매출을 광고비로 나눈 비율(%)입니다. 손익분기 ROAS는 광고비를 쓰기 전 순수익(공헌이익)으로 본전을 맞추는 데 필요한 매출 비율로, 판매가 ÷ 순수익 × 100으로 계산합니다. 예를 들어 순수익이 11,896원이고 판매가가 30,000원이면 손익분기 ROAS는 252.2%이며, 광고비 10만 원을 쓰면 최소 252,178원의 매출이 나와야 본전입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "간이과세자도 부가세를 계산에 넣어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 간이과세자도 부가세 신고·납부 의무가 있습니다(직전 연도 공급대가 4,800만 원 미만이면 납부의무 면제). 간이과세자의 부가세는 매출에 업종별 부가가치율을 곱한 과세표준에 10%를 적용하며, 이 계산기는 소매·유통업 기준 15%를 가정해 판매가의 1.5%를 부가세 예상액으로 뺍니다. 실제 부가가치율과 매입세액 공제는 업종에 따라 다르므로 신고 전 확인이 필요합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "배달앱 수수료는 몇 %를 넣어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "배달앱은 중개이용료 외에 결제수수료와 가게 부담 배달비가 따로 붙습니다. 2026년 기준 배달의민족·쿠팡이츠 중개이용료는 매출 구간에 따라 2.0~7.8%(상위 35% 구간 7.8%), 요기요는 4.7~9.7%입니다. 프리셋의 7.8%는 배민·쿠팡이츠 상위 구간 기준 참고값이므로, 내 가게의 실제 중개이용료와 결제수수료를 합한 비율을 직접 넣고 배달비는 배송비·포장비 칸에 추가하는 것이 정확합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "목표 마진율이 계산되지 않는다고 나옵니다. 왜 그런가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "목표 마진율이 플랫폼 수수료율과 부가세 부담률을 합친 비율보다 크면, 판매가를 아무리 올려도 그 마진율에 도달할 수 없습니다. 예를 들어 일반과세자이고 수수료율이 5.8%라면 부가세·수수료를 합쳐 판매가의 약 15%가 먼저 빠지므로, 목표 마진율은 그보다 낮아야 계산됩니다. 마진율을 낮추거나 수수료율을 실제 값으로 확인해 보세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "매입원가에 부가세가 포함된 가격인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 매입원가와 배송비·포장비를 모두 부가세 포함 금액으로 가정합니다. 일반과세자이고 세금계산서·신용카드매출전표 등 적격 증빙을 받았다면 매입세액(금액의 10/110)을 공제한다고 보고 계산합니다. 면세 사업자·간이과세자이거나 증빙이 없어 공제받지 못한다면, 부가세만큼 순수익이 줄어듭니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "이 계산기의 순수익에는 소득세도 반영되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 여기서 말하는 순수익은 부가가치세와 플랫폼 수수료, 매입원가, 배송비를 뺀 영업 손익(세전 이익)입니다. 사업소득에 대한 종합소득세·지방소득세와 4대보험은 별도로 발생하므로, 연간 이익이 커지면 종합소득세 신고에서 함께 계산해야 합니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="실속계산랩 홈">
+      <span class="brand-mark" aria-hidden="true">실</span>
+      <span class="brand-text"><strong>실속계산랩</strong><small>SilSok Lab</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="freelancer-compare.html">프리랜서 비교</a>
+      <a href="margin-calculator.html" aria-current="page">마진·역산</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a><span class="sep">/</span><span aria-current="page">실마진·판매가 역산기</span>
+      </nav>
+      <h1>스마트스토어·쿠팡·배달앱 실마진 계산기 &amp; 판매가 역산기</h1>
+      <p class="lead">수수료·배송비·부가세를 빼고 진짜 남는 돈이 얼마인지 확인하고, 목표 수익이 남으려면 <strong>최소 얼마에 팔아야 하는지</strong> 바로 역산해 보세요. 모드 버튼으로 마진 계산과 판매가 역산을 오가며 실시간으로 계산됩니다.</p>
+      <ul class="meta-chips">
+        <li>입력값 서버 전송 없음</li>
+        <li>스마트스토어·쿠팡·배달앱 프리셋</li>
+        <li>무료 · 로그인 없음</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container ad-wrap">
+    <!-- 애드센스 승인 후: 아래 .ad-slot 블록을 실제 <ins class="adsbygoogle"> 광고 태그로 교체하세요. -->
+    <aside class="ad-slot" data-ad-position="top" aria-label="광고 영역">
+      <span class="ad-slot-label">AD · 광고 영역</span>
+      <span class="ad-slot-text">상단 광고 슬롯 자리입니다. Google AdSense 코드가 이 위치에 들어갑니다.</span>
+    </aside>
+  </div>
+
+  <section class="container margin-section" id="calculator" aria-labelledby="calcTitle">
+    <h2 id="calcTitle" class="sr-only">실마진 계산기 및 판매가 역산기</h2>
+
+    <div class="mode-tabs" role="tablist" aria-label="계산 모드 선택">
+      <button type="button" role="tab" id="tabA" aria-selected="true" aria-controls="panelA resultA" data-mode="A" class="is-active">
+        A. 마진 계산 <small>수수료·부가세 빼고 남는 돈</small>
+      </button>
+      <button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="panelB resultB" data-mode="B">
+        B. 판매가 역산 <small>목표 수익이 남는 최소 가격</small>
+      </button>
+    </div>
+
+    <div class="margin-grid">
+      <!-- 입력 패널 -->
+      <div class="panel panel-pad">
+        <!-- 모드 A 입력 -->
+        <div id="panelA" class="mode-panel" role="tabpanel" aria-labelledby="tabA">
+          <div class="panel-head">
+            <h3><span class="step-badge" aria-hidden="true">1</span> 판매 조건 입력</h3>
+            <span class="live-chip"><span class="pulse" aria-hidden="true"></span> 실시간 계산</span>
+          </div>
+
+          <div class="field-block field">
+            <label for="aPrice">판매가 <span class="opt">부가세 포함 소비자가격</span></label>
+            <div class="input-wrap has-suffix">
+              <input id="aPrice" data-field="price" type="text" inputmode="numeric" autocomplete="off" value="30000">
+              <span class="suffix" aria-hidden="true">원</span>
+            </div>
+            <div class="chips" role="group" aria-label="판매가 빠른 선택">
+              <button type="button" class="chip" data-price-preset="9900">9,900원</button>
+              <button type="button" class="chip" data-price-preset="19900">19,900원</button>
+              <button type="button" class="chip" data-price-preset="29900">29,900원</button>
+              <button type="button" class="chip" data-price-preset="49900">49,900원</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-row">
+              <div class="field">
+                <label for="aCost">매입원가 <span class="opt">부가세 포함</span></label>
+                <div class="input-wrap has-suffix">
+                  <input id="aCost" data-field="cost" type="text" inputmode="numeric" autocomplete="off" value="12000">
+                  <span class="suffix" aria-hidden="true">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="aShip">배송비 · 포장비</label>
+                <div class="input-wrap has-suffix">
+                  <input id="aShip" data-field="ship" type="text" inputmode="numeric" autocomplete="off" value="3000">
+                  <span class="suffix" aria-hidden="true">원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-block field">
+            <label for="aFee">플랫폼 수수료율 <span class="opt">0~100%</span></label>
+            <div class="input-wrap has-suffix">
+              <input id="aFee" data-field="feeRate" type="text" inputmode="decimal" autocomplete="off" value="5.8">
+              <span class="suffix" aria-hidden="true">%</span>
+            </div>
+            <div class="chips" role="group" aria-label="플랫폼 수수료 프리셋">
+              <button type="button" class="chip" data-fee-preset="5.8">스마트스토어 5.8%</button>
+              <button type="button" class="chip" data-fee-preset="10.8">쿠팡 10.8%</button>
+              <button type="button" class="chip" data-fee-preset="7.8">배달앱 7.8%</button>
+              <button type="button" class="chip" data-fee-preset="9.7">요기요 9.7%</button>
+              <button type="button" class="chip" data-fee-preset="0">자체몰 0%</button>
+            </div>
+            <p class="help">프리셋은 공개 요율 기반 참고값입니다. 실제 요율은 카테고리·판매 등급·결제수단에 따라 다르며, 수수료에 부가세 10%가 별도로 붙는 경우가 많습니다.</p>
+          </div>
+
+          <div class="field-block field">
+            <span class="field-label" id="aVatLabel">부가세 과세유형</span>
+            <div class="seg" role="group" aria-labelledby="aVatLabel">
+              <button type="button" data-vat="general" class="is-active" aria-pressed="true">일반과세자 (10%)</button>
+              <button type="button" data-vat="simple" aria-pressed="false">간이과세자</button>
+            </div>
+            <p class="help" id="aVatHelp">일반과세자: 판매가에 포함된 부가세(10/110)에서 매입원가·배송비의 매입세액을 뺀 금액을 납부한다고 가정합니다.</p>
+          </div>
+        </div>
+
+        <!-- 모드 B 입력 -->
+        <div id="panelB" class="mode-panel" role="tabpanel" aria-labelledby="tabB" hidden>
+          <div class="panel-head">
+            <h3><span class="step-badge" aria-hidden="true">1</span> 목표 수익과 원가 입력</h3>
+            <span class="live-chip"><span class="pulse" aria-hidden="true"></span> 실시간 역산</span>
+          </div>
+
+          <div class="field-block field">
+            <span class="field-label" id="bTargetLabel">목표 기준</span>
+            <div class="seg" role="group" aria-labelledby="bTargetLabel">
+              <button type="button" data-target-type="won" class="is-active" aria-pressed="true">순수익 금액 (원)</button>
+              <button type="button" data-target-type="rate" aria-pressed="false">마진율 (%)</button>
+            </div>
+          </div>
+
+          <div class="field-block field">
+            <label for="bTarget" id="bTargetLabelFor">목표 순수익</label>
+            <div class="input-wrap has-suffix">
+              <input id="bTarget" data-field="targetValue" type="text" inputmode="numeric" autocomplete="off" value="5000" aria-describedby="bTargetHelp">
+              <span class="suffix" id="bTargetSuffix" aria-hidden="true">원</span>
+            </div>
+            <p class="help" id="bTargetHelp">한 개를 팔 때 이만큼 남는 최소 판매가를 계산합니다.</p>
+          </div>
+
+          <div class="field-block">
+            <div class="field-row">
+              <div class="field">
+                <label for="bCost">매입원가 <span class="opt">부가세 포함</span></label>
+                <div class="input-wrap has-suffix">
+                  <input id="bCost" data-field="cost" type="text" inputmode="numeric" autocomplete="off" value="12000">
+                  <span class="suffix" aria-hidden="true">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="bShip">배송비 · 포장비</label>
+                <div class="input-wrap has-suffix">
+                  <input id="bShip" data-field="ship" type="text" inputmode="numeric" autocomplete="off" value="3000">
+                  <span class="suffix" aria-hidden="true">원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-block field">
+            <label for="bFee">플랫폼 수수료율 <span class="opt">0~100%</span></label>
+            <div class="input-wrap has-suffix">
+              <input id="bFee" data-field="feeRate" type="text" inputmode="decimal" autocomplete="off" value="5.8">
+              <span class="suffix" aria-hidden="true">%</span>
+            </div>
+            <div class="chips" role="group" aria-label="플랫폼 수수료 프리셋">
+              <button type="button" class="chip" data-fee-preset="5.8">스마트스토어 5.8%</button>
+              <button type="button" class="chip" data-fee-preset="10.8">쿠팡 10.8%</button>
+              <button type="button" class="chip" data-fee-preset="7.8">배달앱 7.8%</button>
+              <button type="button" class="chip" data-fee-preset="9.7">요기요 9.7%</button>
+              <button type="button" class="chip" data-fee-preset="0">자체몰 0%</button>
+            </div>
+            <p class="help">프리셋은 참고값입니다. 내 판매처의 실제 수수료율(부가세 별도 여부 포함)을 직접 입력해도 됩니다.</p>
+          </div>
+
+          <div class="field-block field">
+            <span class="field-label" id="bVatLabel">부가세 과세유형</span>
+            <div class="seg" role="group" aria-labelledby="bVatLabel">
+              <button type="button" data-vat="general" class="is-active" aria-pressed="true">일반과세자 (10%)</button>
+              <button type="button" data-vat="simple" aria-pressed="false">간이과세자</button>
+            </div>
+            <p class="help" id="bVatHelp">일반과세자: 판매가에 포함된 부가세(10/110)에서 매입세액을 뺀 금액을 납부한다고 가정합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 결과 패널 -->
+      <div class="panel panel-pad result-panel">
+        <!-- 모드 A 결과 -->
+        <div id="resultA" role="tabpanel" aria-labelledby="tabA">
+          <div class="panel-head">
+            <h3><span class="step-badge" aria-hidden="true">2</span> 계산 결과</h3>
+            <span class="live-chip"><span class="pulse" aria-hidden="true"></span> 실시간</span>
+          </div>
+
+          <div class="result-hero" aria-live="polite">
+            <span class="rh-label" id="raHeroLabel">순수익 (1개당)</span>
+            <p class="rh-value"><strong id="raNet">0</strong><span class="unit">원</span></p>
+            <p class="rh-sub" id="raSub">판매가 대비 마진율 0%</p>
+            <div class="rh-chips">
+              <span class="pill pill--good" id="raMarginPill">마진율 0%</span>
+              <span class="pill" id="raProfitPill">판매가 0원</span>
+            </div>
+          </div>
+
+          <div class="tile-grid">
+            <div class="tile">
+              <span class="t-label">광고비 손익분기 ROAS</span>
+              <span class="t-value" id="raRoas">0%</span>
+              <span class="t-sub" id="raRoasSub"></span>
+            </div>
+            <div class="tile">
+              <span class="t-label">최대 허용 광고비율</span>
+              <span class="t-value" id="raMaxAd">0%</span>
+              <span class="t-sub" id="raMaxAdSub"></span>
+            </div>
+            <div class="tile">
+              <span class="t-label">부가세 납부 예상</span>
+              <span class="t-value" id="raVat">0원</span>
+              <span class="t-sub" id="raVatSub"></span>
+            </div>
+            <div class="tile">
+              <span class="t-label">플랫폼 수수료</span>
+              <span class="t-value" id="raFee">0원</span>
+              <span class="t-sub" id="raFeeSub"></span>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="split-title">판매가 구성 <span>판매가가 어디로 나뉘는지</span></div>
+            <div class="split-bar" id="raSplitBar" role="img" aria-label="판매가 구성 비율">
+              <span class="seg-cost" id="raSegCost"></span><span class="seg-ship" id="raSegShip"></span><span class="seg-fee" id="raSegFee"></span><span class="seg-vat" id="raSegVat"></span><span class="seg-net" id="raSegNet"></span><span class="seg-loss" id="raSegLoss"></span>
+            </div>
+            <ul class="split-legend" id="raLegend"></ul>
+          </div>
+
+          <dl class="breakdown breakdown--wide">
+            <div><dt>판매가 (부가세 포함)</dt><dd id="raRowPrice">0원</dd></div>
+            <div><dt>매입원가</dt><dd id="raRowCost">0원</dd></div>
+            <div><dt>배송비 · 포장비</dt><dd id="raRowShip">0원</dd></div>
+            <div><dt>플랫폼 수수료 (<span id="raRowFeeRate">5.8</span>%)</dt><dd id="raRowFee">0원</dd></div>
+            <div><dt>부가세 납부 예상 <span class="sub" id="raRowVatSub"></span></dt><dd id="raRowVat">0원</dd></div>
+            <div class="total"><dt>순수익</dt><dd id="raRowNet">0원</dd></div>
+          </dl>
+
+          <p class="insight" id="raInsight"></p>
+        </div>
+
+        <!-- 모드 B 결과 -->
+        <div id="resultB" role="tabpanel" aria-labelledby="tabB" hidden>
+          <div class="panel-head">
+            <h3><span class="step-badge" aria-hidden="true">2</span> 역산 결과</h3>
+            <span class="live-chip"><span class="pulse" aria-hidden="true"></span> 실시간</span>
+          </div>
+
+          <p class="insight is-warn" id="rbImpossible" hidden></p>
+
+          <div id="rbBody">
+            <div class="result-hero" aria-live="polite">
+              <span class="rh-label">권장 판매가 · 100원 단위 올림</span>
+              <p class="rh-value"><strong id="rbPrice">0</strong><span class="unit">원</span></p>
+              <p class="rh-sub" id="rbSub"></p>
+              <div class="rh-chips">
+                <span class="pill pill--good" id="rbMarginPill">실제 마진율 0%</span>
+                <span class="pill" id="rbProfitPill">순수익 0원</span>
+              </div>
+            </div>
+
+            <div class="tile-grid">
+              <div class="tile">
+                <span class="t-label">정밀 계산 판매가</span>
+                <span class="t-value" id="rbExact">0원</span>
+                <span class="t-sub">원 단위 반올림 값</span>
+              </div>
+              <div class="tile">
+                <span class="t-label">이 가격의 순수익</span>
+                <span class="t-value is-good" id="rbNet">0원</span>
+                <span class="t-sub" id="rbNetSub"></span>
+              </div>
+              <div class="tile">
+                <span class="t-label">실제 마진율</span>
+                <span class="t-value" id="rbMargin">0%</span>
+                <span class="t-sub">순수익 ÷ 권장 판매가</span>
+              </div>
+              <div class="tile">
+                <span class="t-label">부가세 납부 예상</span>
+                <span class="t-value" id="rbVat">0원</span>
+                <span class="t-sub" id="rbVatSub"></span>
+              </div>
+            </div>
+
+            <dl class="breakdown breakdown--wide">
+              <div><dt>권장 판매가 (부가세 포함)</dt><dd id="rbRowPrice">0원</dd></div>
+              <div><dt>매입원가</dt><dd id="rbRowCost">0원</dd></div>
+              <div><dt>배송비 · 포장비</dt><dd id="rbRowShip">0원</dd></div>
+              <div><dt>플랫폼 수수료 (<span id="rbRowFeeRate">5.8</span>%)</dt><dd id="rbRowFee">0원</dd></div>
+              <div><dt>부가세 납부 예상</dt><dd id="rbRowVat">0원</dd></div>
+              <div class="total"><dt>순수익</dt><dd id="rbRowNet">0원</dd></div>
+            </dl>
+
+            <p class="insight" id="rbInsight"></p>
+            <div class="formula-inline" id="rbFormula"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container article-wrap">
+    <div class="article-grid">
+      <article class="prose" id="guide">
+        <section id="sec-1">
+          <h2><span class="h-num">01</span> 이 계산기는 무엇을 하나요?</h2>
+          <p>스마트스토어, 쿠팡, 배달앱, 자체몰에서 물건을 팔 때 가장 많이 하는 착각은 <strong>"판매가에서 매입원가를 뺀 금액이 버는 돈"</strong>이라고 생각하는 것입니다. 실제로는 플랫폼 수수료, 결제 수수료, 배송비·포장비, 부가세, 광고비까지 빠지고 나면 남는 것이 거의 없거나 오히려 손해인 경우가 많습니다. 이 계산기는 그 '진짜 남는 돈'을 보여 주고, 반대로 목표 수익이 남으려면 최소 얼마에 팔아야 하는지도 거꾸로 계산합니다.</p>
+          <p><strong>모드 A · 마진 계산</strong>은 판매가, 매입원가, 배송비·포장비, 플랫폼 수수료율, 부가세 과세유형을 넣으면 1개당 순수익, 마진율(%), 부가세 납부 예상액, 광고비 손익분기 ROAS(%), 최대 허용 광고비율을 계산합니다. 판매가가 원가·수수료·부가세·순수익으로 어떻게 나뉘는지 막대 그래프로도 보여 줍니다.</p>
+          <p><strong>모드 B · 판매가 역산</strong>은 반대로 원가와 비용, 목표 순수익(금액 또는 마진율)을 넣으면 <strong>"최소 얼마에 팔아야 목표 수익이 남는지"</strong>를 계산합니다. 계산된 판매가는 실제 판매에 쓰기 좋도록 100원 단위로 올림하고, 그 가격에서의 실제 순수익과 마진율을 다시 검산해 함께 보여 줍니다.</p>
+          <div class="callout">
+            <svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <div><strong>먼저 알아두세요.</strong> 계산 결과는 공개 요율과 단순화한 가정으로 구한 <strong>참고용 추정치</strong>입니다. 실제 정산서의 수수료·결제수수료·배달비·부가세는 카테고리와 계약 조건에 따라 달라질 수 있으므로, 판매가를 확정하기 전에 각 플랫폼의 실제 정산 내역과 비교해 보세요.</div>
+          </div>
+        </section>
+
+        <section id="sec-2">
+          <h2><span class="h-num">02</span> 계산 원리와 공식</h2>
+          <h3>모드 A · 마진 계산</h3>
+          <p>판매가는 고객이 결제하는 <strong>부가세 포함 소비자가격</strong>으로 가정합니다. 먼저 판매가에서 플랫폼 수수료와 부가세 납부 예상액을 빼고, 매입원가와 배송비·포장비를 뺀 금액이 1개당 순수익입니다.</p>
+          <div class="formula-card">
+            <p class="fc-title">모드 A 계산 공식</p>
+            <dl>
+              <div class="fc-row"><dt>플랫폼 수수료</dt><dd>판매가 × 수수료율</dd></div>
+              <div class="fc-row"><dt>부가세 (일반과세자)</dt><dd>매출세액(판매가 × 10/110) − 매입세액((매입원가 + 배송비) × 10/110)</dd></div>
+              <div class="fc-row"><dt>부가세 (간이과세자)</dt><dd>판매가 × 부가가치율 15% 가정 × 10% = 판매가의 1.5%</dd></div>
+              <div class="fc-row"><dt>순수익</dt><dd>판매가 − 매입원가 − 배송비·포장비 − 플랫폼 수수료 − 부가세 납부 예상</dd></div>
+              <div class="fc-row"><dt>마진율</dt><dd>순수익 ÷ 판매가 × 100</dd></div>
+              <div class="fc-row"><dt>광고비 손익분기 ROAS</dt><dd>판매가 ÷ 순수익 × 100 (= 100 ÷ 마진율 × 100)</dd></div>
+              <div class="fc-row"><dt>최대 허용 광고비율</dt><dd>순수익 ÷ 판매가 × 100 (마진율과 같은 값)</dd></div>
+            </dl>
+          </div>
+          <p>예를 들어 판매가 30,000원, 매입원가 12,000원, 배송비·포장비 3,000원, 수수료율 5.8%, 일반과세자라면 이렇게 계산됩니다. 매출세액은 30,000 × 10/110 = 2,727원, 매입세액은 15,000 × 10/110 = 1,364원이므로 부가세 납부 예상액은 1,364원입니다. 수수료 1,740원을 빼면 순수익은 <strong>11,896원</strong>, 마진율은 <strong>39.7%</strong>입니다.</p>
+          <p>이때 광고비 손익분기 ROAS는 30,000 ÷ 11,896 × 100 = <strong>252.2%</strong>입니다. 광고비로 10만 원을 쓰면 최소 252,178원의 매출이 나와야 본전이라는 뜻이고, 판매가의 39.7%(11,896원)까지는 광고비로 써도 손해가 나지 않습니다. 이 선을 넘는 광고비를 쓰면 팔수록 손해가 커집니다.</p>
+
+          <h3>모드 B · 목표 판매가 역산</h3>
+          <p>역산 모드는 "순수익 = 목표값"이 되는 판매가를 구하는 문제입니다. 일반과세자는 판매가가 매입원가와 배송비의 합보다 크다고 가정하면 순수익이 <strong>(10/11) × (판매가 − 원가·배송비) − 판매가 × 수수료율</strong>이 되므로, 이를 판매가에 대해 정리하면 아래 공식이 됩니다.</p>
+          <div class="formula-card">
+            <p class="fc-title">모드 B 역산 공식</p>
+            <dl>
+              <div class="fc-row"><dt>목표 순수익이 T원일 때</dt><dd>판매가 = [T + (10/11) × (매입원가 + 배송비)] ÷ (10/11 − 수수료율)</dd></div>
+              <div class="fc-row"><dt>목표 마진율이 m%일 때</dt><dd>판매가 = [(10/11) × (매입원가 + 배송비)] ÷ (10/11 − 수수료율 − m/100)</dd></div>
+              <div class="fc-row"><dt>간이과세자 (부가세 1.5%)</dt><dd>판매가 = (목표 순수익 + 매입원가 + 배송비) ÷ (1 − 수수료율 − 0.015 − 목표 마진율)</dd></div>
+              <div class="fc-row"><dt>권장 판매가</dt><dd>위 판매가를 100원 단위로 올림 → 그 가격에서 순수익·마진율을 다시 검산</dd></div>
+            </dl>
+          </div>
+          <p>기본값(매입원가 12,000원, 배송비 3,000원, 수수료율 5.8%, 일반과세자)에서 목표 순수익이 5,000원이라면 판매가는 [5,000 + (10/11) × 15,000] ÷ (10/11 − 0.058) = 21,897원입니다. 100원 단위로 올린 <strong>권장 판매가는 21,900원</strong>이고, 이 가격에서 순수익은 약 5,003원, 마진율은 약 22.8%입니다. 같은 조건에서 목표 마진율을 20%로 두면 권장 판매가는 <strong>21,000원</strong>이 됩니다.</p>
+          <p>분모(10/11 − 수수료율 − 목표 마진율)가 0 이하가 되면 어떤 판매가로도 목표 마진율을 달성할 수 없습니다. 예를 들어 일반과세자이고 수수료율이 5.8%라면 부가세와 수수료만으로 판매가의 약 15%가 먼저 빠지므로, 목표 마진율은 그보다 낮아야 합니다. 이 경우 계산기는 계산 불가 안내를 표시합니다.</p>
+        </section>
+
+        <section id="sec-3">
+          <h2><span class="h-num">03</span> 부가세와 수수료, 놓치기 쉬운 주의점</h2>
+          <ul class="bullets">
+            <li><strong>판매가는 부가세 포함 가격으로 넣으세요.</strong> 소비자가격 30,000원 중 부가세는 약 2,727원(10/110)입니다. 부가세를 별도로 받는 도매 거래라면 공급가액을 판매가로 보고 10%를 더해 받아야 하며, 이 계산기의 '부가세 포함' 가정과는 금액이 달라집니다.</li>
+            <li><strong>매입세액 공제에는 적격 증빙이 필요합니다.</strong> 일반과세자가 매입원가·배송비에 포함된 부가세를 돌려받으려면 세금계산서, 신용카드매출전표, 현금영수증 등 적격 증빙을 받아야 합니다. 증빙이 없거나 면세·간이과세 거래라면 매입세액 공제를 못 받아 부가세 부담이 커집니다.</li>
+            <li><strong>간이과세자는 계산 방식이 다릅니다.</strong> 간이과세자 기준은 직전 연도 공급대가 1억 400만 원 미만이고, 4,800만 원 미만이면 납부의무가 면제됩니다. 간이과세 부가세는 업종별 부가가치율(소매·유통업 약 15% 수준, 업종별로 10~40%)을 매출에 곱해 계산하며, 이 계산기는 15%를 가정한 값이므로 실제 신고 시 업종별 부가가치율과 매입세액 공제(공제율)를 확인하세요.</li>
+            <li><strong>플랫폼 수수료에는 부가세가 별도로 붙는 경우가 많습니다.</strong> 스마트스토어·쿠팡·배달앱의 공개 수수료율은 대부분 부가세 별도입니다. 수수료율을 입력할 때 부가세 포함 실부담률로 바꿔 넣거나, 그만큼 결과가 보수적(실제보다 이익이 크게)으로 나온다는 점을 감안하세요.</li>
+            <li><strong>배달앱은 수수료 구조가 세 갈래입니다.</strong> 배달의민족·쿠팡이츠 중개이용료는 2026년 기준 매출 구간별 2.0~7.8%(상위 35% 구간 7.8%), 요기요는 4.7~9.7%입니다. 여기에 결제수수료(예: 쿠팡이츠 주문금액의 3%, 배민 카드 1.4~3.0%)와 주문당 가게 부담 배달비(1,900~3,400원)가 따로 붙습니다. 프리셋 7.8%는 중개이용료만 반영한 참고값이므로, 결제수수료를 더한 비율을 수수료율에, 부담 배달비를 배송비·포장비에 넣어 계산하세요.</li>
+            <li><strong>광고비·쿠폰·반품은 순수익을 더 깎습니다.</strong> 이 계산기의 순수익은 광고비를 빼기 전 금액입니다. 광고비 손익분기 ROAS와 최대 허용 광고비율을 넘지 않는 범위에서 광고를 집행하고, 내가 부담하는 할인 쿠폰·무료배송·반품 비용도 배송비·포장비나 별도 비용으로 함께 계산에 넣는 것이 안전합니다.</li>
+            <li><strong>여기서의 순수익은 세전 영업이익입니다.</strong> 부가가치세와 플랫폼 비용을 뺀 금액일 뿐, 사업소득에 대한 종합소득세·지방소득세와 4대보험은 반영하지 않았습니다. 연간 이익이 커지면 프리랜서·사업자 실수령 비교 계산기로 세금까지 함께 확인해 보세요.</li>
+          </ul>
+        </section>
+
+        <section id="sec-4">
+          <h2><span class="h-num">04</span> 자주 묻는 질문 (FAQ)</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span class="q-mark" aria-hidden="true">Q</span>판매가를 부가세 포함과 별도 중 무엇으로 넣어야 하나요?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="faq-a">
+                <p>고객이 실제로 결제하는 최종 가격(부가세 포함 소비자가격)을 넣는 것이 기본입니다. 일반과세자는 이 가격에 포함된 부가세(판매가 × 10/110)에서 매입세액을 뺀 금액을 납부하므로, 계산기는 판매가에서 매출 부가세를 분리한 뒤 매입원가·배송비에 포함된 매입세액을 공제해 순수익을 계산합니다.</p>
+                <p>부가세를 별도로 받는 도매 거래라면 공급가액을 판매가로 보고 10%를 더한 금액을 받아야 합니다. 그 경우 공급가액에 1.1을 곱한 금액이 실제 결제액이 됩니다.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark" aria-hidden="true">Q</span>광고비 손익분기 ROAS는 어떻게 읽나요?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="faq-a">
+                <p>ROAS는 광고 매출을 광고비로 나눈 비율(%)입니다. 손익분기 ROAS는 광고비를 쓰기 전 순수익(공헌이익)으로 본전을 맞추는 데 필요한 매출 비율로, 판매가 ÷ 순수익 × 100으로 계산합니다.</p>
+                <p>예를 들어 순수익이 11,896원이고 판매가가 30,000원이면 손익분기 ROAS는 252.2%입니다. 광고비 10만 원을 쓰면 최소 252,178원의 매출이 나와야 본전이고, 300%의 ROAS가 나오면 광고비 10만 원당 매출이 30만 원으로, 공헌이익 약 118,960원에서 광고비 10만 원을 빼면 약 1만 9,000원이 남습니다.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark" aria-hidden="true">Q</span>간이과세자도 부가세를 계산에 넣어야 하나요?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="faq-a">
+                <p>네. 간이과세자도 부가세 신고·납부 의무가 있습니다(직전 연도 공급대가 4,800만 원 미만이면 납부의무 면제). 간이과세자의 부가세는 매출에 업종별 부가가치율을 곱한 과세표준에 10%를 적용하며, 이 계산기는 소매·유통업 기준 15%를 가정해 판매가의 1.5%를 부가세 예상액으로 뺍니다.</p>
+                <p>실제 부가가치율과 매입세액 공제(공제율)는 업종에 따라 다르므로, 신고 전에는 국세청 안내나 세무 대리인의 계산을 확인하세요.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark" aria-hidden="true">Q</span>배달앱 수수료는 몇 %를 넣어야 하나요?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="faq-a">
+                <p>배달앱은 중개이용료 외에 결제수수료와 가게 부담 배달비가 따로 붙습니다. 2026년 기준 배달의민족·쿠팡이츠 중개이용료는 매출 구간에 따라 2.0~7.8%(상위 35% 구간 7.8%), 요기요는 4.7~9.7%입니다.</p>
+                <p>프리셋의 7.8%는 배민·쿠팡이츠 상위 구간 기준 참고값이므로, 내 가게의 실제 중개이용료와 결제수수료를 합한 비율을 직접 넣고 배달비는 배송비·포장비 칸에 추가하는 것이 정확합니다. 2026년 2월 정부 조사에서는 실제 체감 중개수수료 평균이 8.2%로 나타나기도 했습니다.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark" aria-hidden="true">Q</span>목표 마진율이 계산되지 않는다고 나옵니다. 왜 그런가요?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="faq-a">
+                <p>목표 마진율이 플랫폼 수수료율과 부가세 부담률을 합친 비율보다 크면, 판매가를 아무리 올려도 그 마진율에 도달할 수 없습니다. 예를 들어 일반과세자이고 수수료율이 5.8%라면 부가세·수수료를 합쳐 판매가의 약 15%가 먼저 빠지므로, 목표 마진율은 그보다 낮아야 계산됩니다.</p>
+                <p>마진율을 낮추거나, 실제 수수료율(부가세 별도 포함)과 원가를 다시 확인해 보세요. 원가와 배송비가 판매가보다 큰 경우에도 계산이 불가능하거나 손실로 표시됩니다.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark" aria-hidden="true">Q</span>매입원가에 부가세가 포함된 가격인가요?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="faq-a">
+                <p>이 계산기는 매입원가와 배송비·포장비를 모두 부가세 포함 금액으로 가정합니다. 일반과세자이고 세금계산서·신용카드매출전표 등 적격 증빙을 받았다면 매입세액(금액의 10/110)을 공제한다고 보고 계산합니다.</p>
+                <p>면세 사업자·간이과세자이거나 증빙이 없어 공제받지 못한다면, 부가세만큼 순수익이 줄어듭니다. 이 경우 매입원가를 부가세 포함 금액 그대로 두고 부가세 과세유형을 '간이과세자'로 바꿔 보수적으로 확인해 볼 수 있습니다.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark" aria-hidden="true">Q</span>이 계산기의 순수익에는 소득세도 반영되나요?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="faq-a">
+                <p>아니요. 여기서 말하는 순수익은 부가가치세와 플랫폼 수수료, 매입원가, 배송비를 뺀 영업 손익(세전 이익)입니다. 사업소득에 대한 종합소득세·지방소득세와 4대보험은 별도로 발생하므로, 연간 이익이 커지면 종합소득세 신고에서 함께 계산해야 합니다.</p>
+                <p>같은 금액을 프리랜서 사업소득으로 받을 때의 세후 실수령이 궁금하다면 <a href="freelancer-compare.html" style="color:var(--brand-dark);font-weight:800;text-decoration:underline">프리랜서·직장인 실수령 비교 계산기</a>를 함께 이용해 보세요.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="sec-5">
+          <h2><span class="h-num">05</span> 면책 안내 및 참고 자료</h2>
+          <div class="disclaimer">
+            <svg class="dc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+            <div><strong>면책 안내.</strong> 본 계산기는 2026~2027년 공개 요율 기준 참고용 추정치이며, 실제 세액은 홈택스·세무사 확인이 필요합니다. 플랫폼 수수료·결제수수료·배달비는 각 플랫폼의 최신 공지와 실제 정산서를 확인하세요. 이 계산기는 세무·법률·재무 자문이 아니며, 계산 결과를 근거로 한 가격·판매 결정의 책임은 이용자 본인에게 있습니다.</div>
+          </div>
+          <div class="sources">
+            <h3>참고 자료 (2026년 12월 확인)</h3>
+            <ul>
+              <li>국세청 · 부가가치세 과세표준·세율 및 간이과세 안내 — <a href="https://www.nts.go.kr" target="_blank" rel="noopener nofollow">nts.go.kr</a></li>
+              <li>국세청 · 종합소득세 기본세율 (6~45%) — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7675&amp;mi=2227" target="_blank" rel="noopener nofollow">nts.go.kr</a></li>
+              <li>배달플랫폼-입점업체 상생협의체 보도자료(2024.11.) 및 2026년 공개 요금 안내: 배민·쿠팡이츠 중개이용료 2.0~7.8%, 요기요 4.7~9.7%, 결제수수료·배달비 별도</li>
+              <li>중소벤처기업부 · 배달3사 체감도 조사(2026.2.): 실제 중개수수료 평균 8.2%</li>
+              <li>네이버 스마트스토어·쿠팡 판매 수수료 공개 자료 기반 프리셋(약 5.8%, 약 10.8%)</li>
+            </ul>
+            <span class="stamp">자료 기준일: 2026년 12월 19일 · 실속계산랩 편집팀</span>
+          </div>
+        </section>
+      </article>
+
+      <aside class="toc" aria-label="목차와 바로가기">
+        <nav class="toc-card">
+          <h3>목차</h3>
+          <ol>
+            <li><a href="#sec-1">이 계산기는 무엇을 하나요?</a></li>
+            <li><a href="#sec-2">계산 원리와 공식</a></li>
+            <li><a href="#sec-3">부가세·수수료 주의점</a></li>
+            <li><a href="#sec-4">자주 묻는 질문 (FAQ)</a></li>
+            <li><a href="#sec-5">면책 안내 및 참고 자료</a></li>
+          </ol>
+        </nav>
+        <div class="toc-card">
+          <h3>프리셋 기준</h3>
+          <p class="toc-note"><strong>플랫폼 수수료(참고)</strong>스마트스토어 약 5.8% · 쿠팡 약 10.8% · 배달앱 7.8% · 요기요 9.7% · 자체몰 0%. 실제 요율·부가세 별도 여부는 판매처 공지 확인.</p>
+        </div>
+        <div class="toc-cta">
+          <h3>세금까지 빼고 싶다면</h3>
+          <p>프리랜서 3.3%·2.2%, 기타소득 8.8%, 4대보험 직장인의 실질 월수령을 한 화면에서 비교해 보세요.</p>
+          <a href="freelancer-compare.html">실수령 비교 계산기 <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="container ad-wrap">
+    <!-- 애드센스 승인 후: 아래 .ad-slot 블록을 실제 <ins class="adsbygoogle"> 광고 태그로 교체하세요. -->
+    <aside class="ad-slot" data-ad-position="bottom" aria-label="광고 영역">
+      <span class="ad-slot-label">AD · 광고 영역</span>
+      <span class="ad-slot-text">하단 광고 슬롯 자리입니다. Google AdSense 코드가 이 위치에 들어갑니다.</span>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="실속계산랩 홈">
+        <span class="brand-mark" aria-hidden="true">실</span>
+        <span class="brand-text"><strong>실속계산랩</strong><small>SilSok Lab</small></span>
+      </a>
+      <p>세금·수수료·보험료까지 빼고 실제로 남는 돈을 계산하는 무료 유틸리티 사이트입니다. 입력값은 브라우저 안에서만 계산되며 서버로 전송되지 않습니다.</p>
+    </div>
+    <div class="footer-col">
+      <h4>계산기</h4>
+      <ul>
+        <li><a href="freelancer-compare.html">프리랜서 실수령 비교</a></li>
+        <li><a href="margin-calculator.html">실마진·판매가 역산</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>사이트</h4>
+      <ul>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p class="foot-disclaimer">© 2026 실속계산랩 · SilSok Lab. 본 사이트의 계산 결과는 참고용 추정치이며 세무·법률 자문이 아닙니다.</p>
+    <label class="ad-toggle"><input type="checkbox" data-ad-toggle checked><span class="switch" aria-hidden="true"></span>광고 자리 미리보기</label>
+  </div>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/margin-calculator.js"></script>
+</body>
+</html>

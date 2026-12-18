@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실속계산랩 · SilSok Lab | 프리랜서·사업자 실수령·마진 계산기</title>
+  <meta name="description" content="프리랜서 3.3%·2.2% vs 기타소득 8.8% vs 직장인 4대보험 실수령 비교, 스마트스토어·쿠팡·배달앱 실마진과 판매가 역산까지. 공개 요율과 공식으로 실제 남는 돈을 계산하는 무료 유틸리티 사이트.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="실속계산랩 · SilSok Lab">
+  <meta property="og:description" content="세금·수수료·보험료까지 빼고 실제로 남는 돈을 계산하는 무료 계산기 사이트.">
+  <meta name="theme-color" content="#0d7a63">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d7a63'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#tools">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="실속계산랩 홈">
+      <span class="brand-mark" aria-hidden="true">실</span>
+      <span class="brand-text"><strong>실속계산랩</strong><small>SilSok Lab</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="freelancer-compare.html">프리랜서 비교</a>
+      <a href="margin-calculator.html">마진·역산</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow-chip"><span class="dot" aria-hidden="true"></span> 익명 운영 · 무료 계산기</span>
+        <h1 id="heroTitle">번 돈이 <span class="hl">실제로 얼마 남는지</span>, 끝까지 계산합니다.</h1>
+        <p class="lead">원천징수, 5월 종합소득세, 지역가입자 건강보험료, 플랫폼 수수료, 부가세까지. 중간에서 빠지는 돈을 모두 빼고 나서 통장에 남는 금액을 보여 주는 계산기 두 개를 준비했습니다. 숫자만 넣으면 바로 계산됩니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#tools">계산기 둘러보기 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="freelancer-compare.html">실수령 비교 먼저 해보기</a>
+        </div>
+        <ul class="trust-list">
+          <li>입력값 서버 전송 없음</li>
+          <li>로그인 · 회원가입 없음</li>
+          <li>2026~2027년 공개 요율</li>
+        </ul>
+      </div>
+
+      <aside class="hero-preview" aria-label="실수령 비교 예시 미리보기">
+        <div class="hero-preview-head">
+          <h2>같은 500만 원, 어디가 가장 많이 남을까?</h2>
+          <span class="tag">예시</span>
+        </div>
+        <p class="hero-preview-sub">월 세전 500만 원 · 부양가족 1명(본인) · 필요경비율 60% · 2026년 3.3% 기준</p>
+        <div class="mini-rows">
+          <div class="mini-row">
+            <span class="m-name">프리랜서 <small>3.3% · 지역가입자 4대보험 반영</small></span>
+            <span class="m-val">449.1<small>만 원</small></span>
+            <div class="mini-bar"><span style="width:89.8%"></span></div>
+          </div>
+          <div class="mini-row">
+            <span class="m-name">기타소득 <small>8.8% · 연 300만 원 초과 시 종합과세</small></span>
+            <span class="m-val">482.4<small>만 원</small></span>
+            <div class="mini-bar"><span style="width:96.5%"></span></div>
+          </div>
+          <div class="mini-row">
+            <span class="m-name">4대보험 직장인 <small>근로자 부담 약 9.7% · 간이세액</small></span>
+            <span class="m-val">410.7<small>만 원</small></span>
+            <div class="mini-bar"><span style="width:82.1%"></span></div>
+          </div>
+        </div>
+        <p class="hero-preview-foot">직장인은 퇴직금 적립 상당 월 41.7만 원이 별도로 더해집니다. 예시는 단순 가정에 따른 참고값이에요. <a href="freelancer-compare.html">내 조건으로 정확히 계산하기 →</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="tools" aria-labelledby="toolsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Calculators</span>
+        <h2 id="toolsTitle">지금 바로 쓸 수 있는 계산기 2종</h2>
+        <p>복잡한 세금·수수료 구조를 한 화면에서 비교하고, 결과가 나온 이유까지 같은 페이지에서 확인할 수 있도록 만들었습니다.</p>
+      </div>
+
+      <div class="tool-grid">
+        <a class="tool-card" href="freelancer-compare.html">
+          <div class="tool-top">
+            <span class="tool-num">CALCULATOR 01</span>
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15v3M8 18h6"/></svg>
+            </span>
+          </div>
+          <h3>프리랜서 3.3%·2.2% vs 기타소득 8.8% vs 직장인 4대보험 실수령 비교 계산기</h3>
+          <p class="tool-desc">같은 월 세전 금액을 프리랜서·기타소득·직장인으로 각각 받으면 실제로 얼마가 남는지 3열 카드로 비교합니다.</p>
+          <ul class="tool-points">
+            <li>원천징수 3.3% / 2027년 2.2% 선택, 5월 종소세 예상 정산 반영</li>
+            <li>지역가입자 국민연금 9.5% · 건강보험 7.19% · 장기요양 13.14%</li>
+            <li>직장인 4대보험 근로자 부담분 + 간이세액 + 퇴직금 참고 비교</li>
+          </ul>
+          <div class="tool-foot">
+            <span class="tool-cta">계산하러 가기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="tool-meta">무료 · 로그인 없음</span>
+          </div>
+        </a>
+
+        <a class="tool-card tool-card--alt" href="margin-calculator.html">
+          <div class="tool-top">
+            <span class="tool-num">CALCULATOR 04</span>
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><circle cx="19" cy="8" r="2.2"/></svg>
+            </span>
+          </div>
+          <h3>플랫폼·스마트스토어·배달앱<br>실마진 &amp; 판매가 역산기</h3>
+          <p class="tool-desc">수수료·배송비·부가세를 빼고 한 개당 진짜 남는 돈과, 목표 수익이 남으려면 최소 얼마에 팔아야 하는지 역산합니다.</p>
+          <ul class="tool-points">
+            <li>A. 마진 계산: 순수익·마진율·부가세·광고비 손익분기 ROAS</li>
+            <li>B. 판매가 역산: 목표 순수익(원/마진율)에 맞는 최소 판매가</li>
+            <li>스마트스토어 5.8% · 쿠팡 10.8% · 배달앱 등 프리셋 버튼</li>
+          </ul>
+          <div class="tool-foot">
+            <span class="tool-cta">계산하러 가기 <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="tool-meta">무료 · 로그인 없음</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="statementTitle">
+    <div class="container">
+      <div class="statement">
+        <div>
+          <span class="eyebrow" style="color:#9fe6cf">Our standard</span>
+          <h2 id="statementTitle" style="margin-top:10px">숫자 하나를 넣으면,<br>왜 그 숫자가 나왔는지까지 보입니다.</h2>
+          <p>실속계산랩은 계산기마다 적용한 요율과 공식, 주의할 점, 자주 묻는 질문을 같은 페이지에 공개합니다. 어떤 가정으로 계산된 결과인지 확인한 뒤 믿고 쓸 수 있도록, 계산 근거를 먼저 보여 줍니다.</p>
+          <a class="stmt-link" href="about.html">실속계산랩의 원칙 보기 <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="statement-points">
+          <li><strong>공개 요율만 사용</strong><span>국세청·건강보험공단·국민연금공단 등 공식 자료와 플랫폼 공개 요율, 기준일을 표시합니다.</span></li>
+          <li><strong>입력값은 브라우저에만</strong><span>입력한 금액과 조건은 서버로 전송되지 않습니다. 로그인도 회원가입도 없습니다.</span></li>
+          <li><strong>광고보다 계산기가 먼저</strong><span>광고는 계산 결과와 분리된 자리에만 배치하고, 계산 로직과 섞지 않습니다.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="principlesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Principles</span>
+        <h2 id="principlesTitle">실속계산랩이 계산기를 만드는 세 가지 원칙</h2>
+      </div>
+      <div class="principle-grid">
+        <article class="principle">
+          <div class="p-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h6"/></svg>
+          </div>
+          <h3>공개 자료로만 계산</h3>
+          <p>세금·보험료 요율은 국세청, 국민건강보험공단, 국민연금공단 등 공식 자료를 확인해 반영하고, 각 페이지에 기준일을 적어 둡니다. 출처가 분명하지 않은 숫자는 쓰지 않습니다.</p>
+        </article>
+        <article class="principle">
+          <div class="p-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg>
+          </div>
+          <h3>입력값은 내 브라우저에만</h3>
+          <p>계산기는 모두 브라우저 안에서 동작하는 정적 웹페이지입니다. 입력한 월급·원가·판매가를 서버로 보내지 않으며, 계정을 만들거나 개인정보를 받지 않습니다.</p>
+        </article>
+        <article class="principle">
+          <div class="p-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2.5-7.5z"/><path d="M11.5 14.5L21 4"/></svg>
+          </div>
+          <h3>가정과 한계를 숨기지 않음</h3>
+          <p>이 계산기는 공개 요율을 단순화한 참고용 추정치입니다. 계산에 반영하지 못한 항목(재산보험료, 연말정산 세액공제 등)은 결과 화면과 안내 문단에 먼저 밝힙니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="실속계산랩 홈">
+        <span class="brand-mark" aria-hidden="true">실</span>
+        <span class="brand-text"><strong>실속계산랩</strong><small>SilSok Lab</small></span>
+      </a>
+      <p>세금·수수료·보험료까지 빼고 실제로 남는 돈을 계산하는 무료 유틸리티 사이트입니다. 입력값은 브라우저 안에서만 계산되며 서버로 전송되지 않습니다.</p>
+    </div>
+    <div class="footer-col">
+      <h4>계산기</h4>
+      <ul>
+        <li><a href="freelancer-compare.html">프리랜서 실수령 비교</a></li>
+        <li><a href="margin-calculator.html">실마진·판매가 역산</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>사이트</h4>
+      <ul>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p class="foot-disclaimer">© 2026 실속계산랩 · SilSok Lab. 본 사이트의 계산 결과는 참고용 추정치이며 세무·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+</body>
+</html>
